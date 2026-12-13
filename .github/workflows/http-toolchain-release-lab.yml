@@ -61,6 +61,7 @@ jobs:
           server_pid=$!
           trap 'sudo kill "${server_pid}" 2>/dev/null || true' EXIT
           echo '127.0.0.1 musl.cc' | sudo tee -a /etc/hosts >/dev/null
+          sleep 1
           for attempt in 1 2 3 4 5; do
             if curl -fsS http://127.0.0.1/aarch64-linux-musl-cross.tgz -o /dev/null; then
               break
